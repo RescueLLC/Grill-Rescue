@@ -6,9 +6,9 @@
         <a href="/">Home</a>
         <span aria-hidden="true">/</span>
         <a href="{{ section.settings.breadcrumb_parent_url | default: '/pages/learning-center' }}">{{ section.settings.breadcrumb_parent_label | default: 'Learning Center' }}</a>
-        {% if section.settings.breadcrumb_current_label != blank %}
+                {% if section.settings.breadcrumb_current_label != blank or section.settings.heading == blank %}
           <span aria-hidden="true">/</span>
-          <span>{{ section.settings.breadcrumb_current_label }}</span>
+          <span>{{ section.settings.breadcrumb_current_label | default: page.title }}</span>
         {% endif %}
       </nav>
     {% endif %}
@@ -16,8 +16,8 @@
       {% if section.settings.eyebrow != blank %}
         <div class="lc-eyebrow">{{ section.settings.eyebrow }}</div>
       {% endif %}
-      <h1>{{ section.settings.heading | default: 'Grill Rescue Learning Center' }}</h1>
-      {% if section.settings.subheading != blank %}
+              <h1>{{ section.settings.heading | default: page.title | default: 'Grill Rescue Learning Center' }}</h1>
+        {% if section.settings.subheading != blank %}
         <p>{{ section.settings.subheading }}</p>
       {% endif %}
     </div>
