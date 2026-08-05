@@ -1,0 +1,69 @@
+{
+    "sections": {
+          "lc_hero": {
+                  "type": "learning-center-hero",
+                  "settings": {
+                            "show_breadcrumb": false,
+                            "eyebrow": "Learning Center",
+                            "heading": "The Grill Rescue Learning Center",
+                            "subheading": "Straight answers on cleaning, maintaining, and troubleshooting your grill — by grate material, grill type, and the problem in front of you."
+                  }
+          },
+          "lc_hub_grid": {
+                  "type": "learning-center-hub-grid",
+                  "blocks": {
+                            "hub_1": {
+                                        "type": "hub_tile",
+                                        "settings": {
+                                                      "tag": "Cleaning & Safety",
+                                                      "title": "Grill Grate Cleaning & Safety",
+                                                      "description": "The right way to clean grill grates, and what to know about wire-bristle brush safety before you pick a tool.",
+                                                      "url": "#",
+                                                      "cta_label": "Read the guide"
+                                        }
+                            },
+                            "hub_2": {
+                                        "type": "hub_tile",
+                                        "settings": {
+                                                      "tag": "Materials",
+                                                      "title": "Grill-Grate Materials",
+                                                      "description": "Stainless, cast iron, porcelain, and chrome each need different care. Find your grate type.",
+                                                      "url": "#",
+                                                      "cta_label": "Read the guide"
+                                        }
+                            },
+                            "hub_3": {
+                                        "type": "hub_tile",
+                                        "settings": {
+                                                      "tag": "Maintenance",
+                                                      "title": "Maintenance by Grill Type",
+                                                      "description": "Gas, charcoal, pellet, and flat-top grills all have their own upkeep routines.",
+                                                      "url": "#",
+                                                      "cta_label": "Read the guide"
+                                        }
+                            },
+                            "hub_4": {
+                                        "type": "hub_tile",
+                                        "settings": {
+                                                      "tag": "Troubleshooting",
+                                                      "title": "Grill Problems & Troubleshooting",
+                                                      "description": "Rust, grease buildup, mold, smoke, and stuck-on food — diagnosed and fixed.",
+                                                      "url": "#",
+                                                      "cta_label": "Read the guide"
+                                        }
+                            }
+                  },
+                  "block_order": ["hub_1", "hub_2", "hub_3", "hub_4"],
+                  "settings": {
+                            "eyebrow": "Browse by topic",
+                            "heading": "",
+                            "intro": ""
+                  }
+          },
+          "main": {
+                  "type": "main-page",
+                  "settings": {}
+          }
+    },
+    "order": ["lc_hero", "lc_hub_grid", "main"]
+}

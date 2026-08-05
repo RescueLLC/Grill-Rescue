@@ -1,0 +1,21 @@
+{
+    "sections": {
+          "lc_hero": {
+                  "type": "learning-center-hero",
+                  "settings": {
+                            "show_breadcrumb": true,
+                            "breadcrumb_parent_label": "Learning Center",
+                            "breadcrumb_parent_url": "/pages/learning-center",
+                            "breadcrumb_current_label": "",
+                            "eyebrow": "",
+                            "heading": "",
+                            "subheading": ""
+                  }
+          },
+          "main": {
+                  "type": "main-page",
+                  "settings": {}
+          }
+    },
+    "order": ["lc_hero", "main"]
+}

@@ -1,0 +1,66 @@
+{% render 'learning-center-styles' %}
+<div class="lc">
+  <div class="lc-wrap">
+    {% if section.settings.heading != blank %}
+      <div class="lc-section-label">{{ section.settings.eyebrow | default: 'Browse by topic' }}</div>
+      <h2>{{ section.settings.heading }}</h2>
+    {% endif %}
+    {% if section.settings.intro != blank %}
+      <p>{{ section.settings.intro }}</p>
+    {% endif %}
+    <div class="lc-hub-grid">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.url | default: '#' }}" class="lc-hub-card" {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            <div class="lc-hub-media">
+              <img src="{{ block.settings.image | image_url: width: 640 }}" alt="{{ block.settings.image.alt | default: block.settings.title }}" loading="lazy" width="640" height="400">
+            </div>
+          {% endif %}
+          <div class="lc-hub-body">
+            {% if block.settings.tag != blank %}
+              <div class="lc-hub-tag">{{ block.settings.tag }}</div>
+            {% endif %}
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.description }}</p>
+            <div class="lc-hub-cta">{{ block.settings.cta_label | default: 'Read the guide' }} &rarr;</div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Learning Center Hub Grid",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "Browse by topic" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "intro", "label": "Intro text" }
+  ],
+  "blocks": [
+    {
+      "type": "hub_tile",
+      "name": "Hub tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "tag", "label": "Tag / category label" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "description", "label": "Description" },
+        { "type": "url", "id": "url", "label": "Link" },
+        { "type": "text", "id": "cta_label", "label": "CTA label", "default": "Read the guide" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Learning Center Hub Grid",
+      "blocks": [
+        { "type": "hub_tile" },
+        { "type": "hub_tile" },
+        { "type": "hub_tile" }
+      ]
+    }
+  ]
+}
+{% endschema %}
